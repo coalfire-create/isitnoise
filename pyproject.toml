@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isitnoise"
+version = "0.1.0"
+description = "Is that benchmark lead real, or one question of luck? Judge AI model launch charts from the scores alone."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jeonghan Lee" }]
+dependencies = []
+keywords = ["llm", "evaluation", "benchmarks", "statistics", "significance", "aime", "gpqa", "swe-bench"]
+
+[project.urls]
+Homepage = "https://coalfire-create.github.io/isitnoise/"
+Source = "https://github.com/coalfire-create/isitnoise"
+
+[project.scripts]
+isitnoise = "isitnoise.cli:main"
+
+[tool.setuptools]
+packages = ["isitnoise"]

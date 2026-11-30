@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it noise?</title>
+<meta name="description" content="Is that benchmark lead real, or one question of luck? Paste a model launch table and see which wins could be noise.">
+<meta property="og:title" content="Is it noise? Check AI model launch charts">
+<meta property="og:description" content="On AIME, two models must be 6 questions (20 points) apart before any test can tell them apart. Paste a launch table and see which wins are real.">
+<meta property="og:image" content="https://coalfire-create.github.io/isitnoise/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --ink:#1d1d1b; --ink-2:#4a4a45; --muted:#7a7972; --line:#e4e3de;
+  --noise:#a86b00; --noise-bg:#fdf3dd; --unclear:#1d6fb8; --unclear-bg:#e6f0fb; --real:#18794e; --real-bg:#e3f4ea;
+  --accent:#2a78d6; --band:#e6e5df;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141413; --surface:#1d1d1b; --ink:#f0efec; --ink-2:#c9c8c0; --muted:#94938b; --line:#34332f;
+  --noise:#f0b53d; --noise-bg:#3a2c0e; --unclear:#7ab3ef; --unclear-bg:#16283d; --real:#5fcf95; --real-bg:#123323;
+  --accent:#3987e5; --band:#34332f;
+}}
+:root[data-theme="dark"]{
+  --bg:#141413; --surface:#1d1d1b; --ink:#f0efec; --ink-2:#c9c8c0; --muted:#94938b; --line:#34332f;
+  --noise:#f0b53d; --noise-bg:#3a2c0e; --unclear:#7ab3ef; --unclear-bg:#16283d; --real:#5fcf95; --real-bg:#123323;
+  --accent:#3987e5; --band:#34332f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 16px 80px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--ink-2);margin:0 0 32px;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 22px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+@media (max-width:620px){.grid{grid-template-columns:1fr 1fr}.grid .bench{grid-column:1/-1}}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+textarea{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:170px;resize:vertical}
+input:focus,select,textarea:focus{outline:none;border-color:var(--accent)}
+.custom{display:none;margin-top:10px}
+.verdict{margin-top:18px;border-radius:11px;padding:16px 18px}
+.verdict .tag{font-weight:750;letter-spacing:.04em;font-size:14px}
+.verdict .big{font-size:22px;font-weight:650;margin:2px 0 6px}
+.verdict p{margin:0;color:var(--ink-2)}
+.NOISE{background:var(--noise-bg)} .NOISE .tag{color:var(--noise)}
+.UNCLEAR{background:var(--unclear-bg)} .UNCLEAR .tag{color:var(--unclear)}
+.REAL{background:var(--real-bg)} .REAL .tag{color:var(--real)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:13px}
+.tw{overflow-x:auto;max-width:100%}
+.card{min-width:0;overflow-wrap:anywhere}
+.grid>*{min-width:0}
+td.lead{font-weight:700}
+td.c-NOISE{color:var(--noise)} td.c-UNCLEAR{color:var(--unclear)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pill.NOISE{color:var(--noise)} .pill.UNCLEAR{color:var(--unclear)} .pill.REAL{color:var(--real)}
+.sum{margin-top:14px;font-size:15px;color:var(--ink-2)}
+.ref td,.ref th{font-size:14px}
+.note{font-size:14px;color:var(--muted)}
+a{color:var(--accent)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+footer{margin-top:36px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Is it noise?</h1>
+  <p class="lede">A model launch says 86.7 beats 83.3 on AIME. That is one question out of 30. Check whether a benchmark lead could be luck, from the scores alone.</p>
+
+  <section class="card" aria-labelledby="h-one">
+    <h2 id="h-one">Two scores</h2>
+    <div class="grid">
+      <div class="bench"><label for="bench">Benchmark</label><select id="bench"></select>
+        <div class="custom" id="customBox"><label for="nq">Number of questions</label><input id="nq" type="number" min="1" value="200"></div></div>
+      <div><label for="sa">Leader (%)</label><input id="sa" type="number" step="0.1" value="86.7"></div>
+      <div><label for="sb">Other (%)</label><input id="sb" type="number" step="0.1" value="83.3"></div>
+    </div>
+    <div id="verdict" class="verdict" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-table">
+    <h2 id="h-table">A whole launch table</h2>
+    <label for="tbl">Paste markdown, CSV or tab-separated (copied from a spreadsheet or web table). First column: benchmark. Header row: model names.</label>
+    <textarea id="tbl" spellcheck="false"></textarea>
+    <div class="btns"><button id="ex">Load example</button><button id="clr">Clear</button></div>
+    <div class="tw"><table id="out"></table></div>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-ref">
+    <h2 id="h-ref">How big a lead each benchmark needs</h2>
+    <p class="note" style="margin-top:0">Smallest lead that any paired test could call significant (α = 0.05): <b>6 questions</b>, reached only if every question the two models disagree on went the same way. Real models disagree on many more, so real leads need more.</p>
+    <div class="tw"><table class="ref" id="ref"></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-how">
+    <h2 id="h-how">How it decides</h2>
+    <p style="margin-top:0"><span class="pill NOISE">NOISE</span> The lead is under 6 questions. Even in the best case for the leader (it won every question the two disagree on), the exact paired sign test gives p = 2 × 0.5<sup>lead</sup> ≥ 0.05. No per-question data could change that.</p>
+    <p><span class="pill REAL">REAL</span> A 95% interval that ignores pairing already excludes zero. Pairing usually narrows the interval (hard questions are hard for both models), so the lead holds.</p>
+    <p><span class="pill UNCLEAR">UNCLEAR</span> In between. The page tells you the largest number of questions the two models could disagree on for the lead to count. If they plausibly disagree on more, treat it as noise until someone publishes per-question results.</p>
+    <p class="note">This is about the question set: whether the lead would survive a different draw of similar questions. Scores averaged over several samples per question reduce sampling noise, not question noise. Sizes are from each benchmark's paper or page; HLE text-only and other subsets differ, so enter their size by hand.</p>
+  </section>
+
+  <footer>Also a zero-dependency CLI: <code>pip install isitnoise</code> · <a href="https://github.com/coalfire-create/isitnoise">github.com/coalfire-create/isitnoise</a> · MIT · by <a href="https://coalfire-create.github.io">Jeonghan Lee</a></footer>
+</main>
+<script>
+const B=[["AIME (one year, I + II)",30,["aime"]],["Terminal-Bench 2.0",89,["terminalbench2","terminalbench20","tbench2"]],["HumanEval",164,["humaneval"]],["GPQA Diamond",198,["gpqadiamond","gpqa","gpqad"]],["MATH-500",500,["math500"]],["SWE-bench Verified",500,["swebenchverified","swebv"]],["MMMU (val)",900,["mmmu","mmmuval"]],["BrowseComp",1266,["browsecomp"]],["GSM8K (test)",1319,["gsm8k"]],["Humanity's Last Exam",2500,["humanityslastexam","hle"]],["SimpleQA",4326,["simpleqa"]],["MMLU-Pro",12032,["mmlupro"]],["MMLU (test)",14042,["mmlu"]]];
+const NOT=new Set(["hletextonly","humanityslastexamtextonly"]);
+const QUAL=/^(?:20\d\d|\d\d)?(?:pass1|pass1avg\d+|avg\d+|mean\d+|notools|withtools|withpython|nothinking|thinking|agentic|bashonly)*$/;
+const key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+function lookup(name){const k=key(name);if(NOT.has(k))return null;
+  const al=[];B.forEach(b=>b[2].forEach(a=>al.push([a,b])));al.sort((x,y)=>y[0].length-x[0].length);
+  for(const [a,b] of al){if(k===a)return b}
+  for(const [a,b] of al){if(k.startsWith(a)&&QUAL.test(k.slice(a.length)))return b}
+  return null}
+function logC(n,k){return lg(n+1)-lg(k+1)-lg(n-k+1)}
+function lg(x){// Lanczos log-gamma
+  const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lg(1-x);x-=1;let a=c[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=c[i]/(x+i);
+  return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function tail(k,n){if(k<=0)return 1;if(k>n)return 0;const L=[];for(let i=k;i<=n;i++)L.push(logC(n,i)-n*Math.LN2);
+  const m=Math.max(...L);return Math.min(1,Math.exp(m)*L.reduce((s,x)=>s+Math.exp(x-m),0))}
+function signP(w,d){if(d===0)return 1;return Math.min(1,2*tail(Math.max(w,d-w),d))}
+function minGap(a){let g=1;while(signP(g,g)>=a)g++;return g}
+function budget(gap,n,a){gap=Math.abs(gap);if(gap===0||signP(gap,gap)>=a)return null;let lo=0,hi=Math.floor((n-gap)/2);
+  while(lo<hi){const m=Math.floor((lo+hi+1)/2);if(signP(gap+m,gap+2*m)<a)lo=m;else hi=m-1}return gap+2*lo}
+function wilson(p,n,z=1.959964){const c=z*z/n,mid=(p+c/2)/(1+c),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+c);return[mid-h,mid+h]}
+function newcombe(p1,p2,n){const[l1,u1]=wilson(p1,n),[l2,u2]=wilson(p2,n),d=p1-p2;
+  return[d-Math.sqrt((p1-l1)**2+(u2-p2)**2),d+Math.sqrt((u1-p1)**2+(p2-l2)**2)]}
+const ALPHA=0.05,G=minGap(ALPHA);
+function compare(a,b,n){const gq=(a-b)/100*n,g=Math.round(Math.abs(gq)),bud=budget(g,n,ALPHA),[lo,hi]=newcombe(a/100,b/100,n);
+  const q=g===1?"question":"questions";
+  if(g<G)return{v:"NOISE",g,gq,text:`${g} ${q} apart. Even if every question the two models disagree on went to the leader, a lead under ${G} questions cannot reach p < 0.05.`};
+  if(lo>0||hi<0)return{v:"REAL",g,gq,text:`${g} questions apart. The gap holds even without pairing (95% interval ${(lo*100).toFixed(1)} to ${(hi*100).toFixed(1)} points).`};
+  return{v:"UNCLEAR",g,gq,text:`${g} questions apart. Real only if the two models disagree on at most ${bud} of the ${n} questions (${(bud/n*100).toFixed(1)}%). Needs per-question results to settle.`}}
+const $=id=>document.getElementById(id);
+const sel=$("bench");B.forEach((b,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${b[0]} · ${b[1]}`;sel.appendChild(o)});
+const oc=document.createElement("option");oc.value="custom";oc.textContent="Other (enter size)";sel.appendChild(oc);
+function one(){const custom=sel.value==="custom";$("customBox").style.display=custom?"block":"none";
+  const n=custom?Math.max(1,parseInt($("nq").value||"0")):B[+sel.value][1];const a=parseFloat($("sa").value),b=parseFloat($("sb").value);
+  const v=$("verdict");if(!(n>0)||isNaN(a)||isNaN(b)||a<0||b<0||a>100||b>100){v.className="verdict";v.innerHTML="<p>Enter two scores between 0 and 100.</p>";return}
+  const r=compare(Math.max(a,b),Math.min(a,b),n);
+  v.className="verdict "+r.v;v.innerHTML=`<div class="tag">${r.v}</div><div class="big">${Math.abs(a-b).toFixed(1)} points = ${Math.abs(r.gq).toFixed(1)} of ${n} questions</div><p>${r.text}</p>`}
+["bench","sa","sb","nq"].forEach(id=>$(id).addEventListener("input",one));
+const EX=`| Benchmark | Model A | Model B | Model C |
+|---|---|---|---|
+| AIME 2025 | 93.3 | 90.0 | 86.7 |
+| GPQA Diamond | 84.8 | 83.3 | 81.8 |
+| SWE-bench Verified | 74.4 | 72.6 | 69.0 |
+| Terminal-Bench 2.0 | 46.1 | 43.8 | 31.5 |
+| HLE | 26.4 | 21.6 | 24.9 |
+| MMLU-Pro | 86.1 | 85.5 | 84.0 |`;
+function parse(t){const lines=t.trim().split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return null;let rows;
+  if(lines[0].trim().startsWith("|"))rows=lines.map(l=>l.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim())).filter(r=>!r.every(c=>!c||/^:?-{2,}:?$/.test(c)));
+  else{const sep=lines[0].includes("\t")?"\t":",";rows=lines.map(l=>l.split(sep).map(c=>c.trim()))}
+  return{head:rows[0],body:rows.slice(1)}}
+const num=c=>{const m=(c||"").replace(/,/g,"").match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function table(){const p=parse($("tbl").value),out=$("out"),sum=$("sum");if(!p||p.head.length<3){out.innerHTML="";sum.textContent="";return}
+  const models=p.head.slice(1);let h=`<tr><th>Benchmark</th><th>n</th>${models.map(m=>`<th>${esc(m)}</th>`).join("")}<th>Lead</th></tr>`;
+  const tally={NOISE:0,UNCLEAR:0,REAL:0},unknown=[];
+  for(const r of p.body){if(!r[0])continue;const b=lookup(r[0]);let sc=models.map((m,i)=>num(r[i+1]));
+    if(sc.every(v=>v===null||(v>=0&&v<=1))&&sc.some(v=>v))sc=sc.map(v=>v===null?null:v*100);
+    const idx=sc.map((v,i)=>[v,i]).filter(x=>x[0]!==null).sort((x,y)=>y[0]-x[0]);
+    const lead=idx.length?idx[0][1]:-1,n=b?b[1]:null;let cells="",lc="";
+    sc.forEach((v,i)=>{if(v===null){cells+="<td>–</td>";return}
+      if(i===lead){cells+=`<td class="lead">${v}</td>`;return}
+      if(!n){cells+=`<td>${v}</td>`;return}
+      const c=compare(sc[lead],v,n);cells+=`<td class="c-${c.v}" title="${esc(c.text)}">${c.v==="NOISE"?"≈ ":c.v==="UNCLEAR"?"? ":""}${v}</td>`});
+    if(!n){lc=`<span class="note">size unknown</span>`;unknown.push(r[0])}
+    else if(idx.length>1){const c=compare(idx[0][0],idx[1][0],n);tally[c.v]++;lc=`<span class="pill ${c.v}">${c.v}</span> ${c.g} q`}
+    h+=`<tr><td>${esc(r[0])}</td><td>${n||"?"}</td>${cells}<td>${lc}</td></tr>`}
+  out.innerHTML=h;const tot=tally.NOISE+tally.UNCLEAR+tally.REAL;
+  sum.innerHTML=tot?`Leads over the runner-up: <b>${tally.NOISE} of ${tot}</b> are noise, ${tally.UNCLEAR} unclear, ${tally.REAL} real. ≈ cannot be told apart from the leader; ? needs per-question data. Hover a cell for details.${unknown.length?`<br>Unknown size: ${unknown.map(esc).join(", ")}. Use the CLI with <code>--n</code>.`:""}`:""}
+$("tbl").addEventListener("input",table);$("ex").onclick=()=>{$("tbl").value=EX;table()};$("clr").onclick=()=>{$("tbl").value="";table()};
+let rh="<tr><th>Benchmark</th><th>Questions</th><th>1 question</th><th>Minimum lead</th></tr>";
+B.forEach(b=>{rh+=`<tr><td>${b[0]}</td><td>${b[1].toLocaleString()}</td><td>${(100/b[1]).toPrecision(2)} pts</td><td><b>${(G/b[1]*100).toFixed(G/b[1]*100<0.1?2:1)} pts</b></td></tr>`});
+$("ref").innerHTML=rh;$("tbl").value=EX;one();table();
+</script>
+</body>
+</html>

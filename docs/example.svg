@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="504" viewBox="0 0 900 504" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="900" height="504" rx="14" fill="#fcfcfb"/>
+<text x="28" y="44" font-size="22" font-weight="650" fill="#1d1d1b">Example launch table: which leads are real?</text>
+<circle cx="210" cy="66" r="6" fill="#2a78d6"/><text x="222" y="71" font-size="14" fill="#3d3d3a">Model A</text>
+<circle cx="309.4" cy="66" r="6" fill="#eb6834"/><text x="321.4" y="71" font-size="14" fill="#3d3d3a">Model B</text>
+<circle cx="408.79999999999995" cy="66" r="6" fill="#1baf7a"/><text x="420.79999999999995" y="71" font-size="14" fill="#3d3d3a">Model C</text>
+<line x1="210" x2="860" y1="121.0" y2="121.0" stroke="#e6e5e0" stroke-width="1"/>
+<rect x="311.5" y="105.0" width="410.9" height="32" rx="4" fill="#d9d8d2" opacity="0.55"/>
+<text x="28" y="119.0" font-size="15" font-weight="600" fill="#1d1d1b">AIME 2025</text><text x="28" y="137.0" font-size="12" fill="#6b6a64">30 questions · 1 q = 3.3 pts</text>
+<line x1="251.1" x2="751.3" y1="127.0" y2="127.0" stroke="#1baf7a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="586.8" cy="127.0" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="333.7" x2="788.9" y1="121.0" y2="121.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="654.6" cy="121.0" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="421.0" x2="821.7" y1="115.0" y2="115.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="722.4" cy="115.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="210.0" y="151.0" font-size="10.5" fill="#8a8983" text-anchor="start">68</text>
+<text x="860.0" y="151.0" font-size="10.5" fill="#8a8983" text-anchor="end">100</text>
+<line x1="210" x2="860" y1="179.0" y2="179.0" stroke="#e6e5e0" stroke-width="1"/>
+<rect x="508.1" y="163.0" width="113.9" height="32" rx="4" fill="#d9d8d2" opacity="0.55"/>
+<text x="28" y="177.0" font-size="15" font-weight="600" fill="#1d1d1b">GPQA Diamond</text><text x="28" y="195.0" font-size="12" fill="#6b6a64">198 questions · 1 q = 0.51 pts</text>
+<line x1="285.2" x2="687.8" y1="185.0" y2="185.0" stroke="#1baf7a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="509.2" cy="185.0" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="347.0" x2="736.6" y1="179.0" y2="179.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="565.6" cy="179.0" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="409.3" x2="784.8" y1="173.0" y2="173.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="622.0" cy="173.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="210.0" y="209.0" font-size="10.5" fill="#8a8983" text-anchor="start">74</text>
+<text x="860.0" y="209.0" font-size="10.5" fill="#8a8983" text-anchor="end">91</text>
+<line x1="210" x2="860" y1="237.0" y2="237.0" stroke="#e6e5e0" stroke-width="1"/>
+<rect x="602.1" y="221.0" width="45.3" height="32" rx="4" fill="#d9d8d2" opacity="0.55"/>
+<text x="28" y="235.0" font-size="15" font-weight="600" fill="#1d1d1b">SWE-bench Verified</text><text x="28" y="253.0" font-size="12" fill="#6b6a64">500 questions · 1 q = 0.2 pts</text>
+<line x1="285.5" x2="590.7" y1="243.0" y2="243.0" stroke="#1baf7a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="443.6" cy="243.0" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="425.8" x2="720.2" y1="237.0" y2="237.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="579.5" cy="237.0" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="496.4" x2="784.5" y1="231.0" y2="231.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="647.5" cy="231.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="210.0" y="267.0" font-size="10.5" fill="#8a8983" text-anchor="start">63</text>
+<text x="860.0" y="267.0" font-size="10.5" fill="#8a8983" text-anchor="end">80</text>
+<line x1="210" x2="860" y1="295.0" y2="295.0" stroke="#e6e5e0" stroke-width="1"/>
+<rect x="530.9" y="279.0" width="116.5" height="32" rx="4" fill="#d9d8d2" opacity="0.55"/>
+<text x="28" y="293.0" font-size="15" font-weight="600" fill="#1d1d1b">Terminal-Bench 2.0</text><text x="28" y="311.0" font-size="12" fill="#6b6a64">89 questions · 1 q = 1.1 pts</text>
+<line x1="244.6" x2="572.2" y1="301.0" y2="301.0" stroke="#1baf7a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="395.1" cy="301.0" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="437.7" x2="786.6" y1="295.0" y2="295.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="607.7" cy="295.0" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="475.0" x2="825.4" y1="289.0" y2="289.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="647.4" cy="289.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="210.0" y="325.0" font-size="10.5" fill="#8a8983" text-anchor="start">21</text>
+<text x="860.0" y="325.0" font-size="10.5" fill="#8a8983" text-anchor="end">58</text>
+<line x1="210" x2="860" y1="353.0" y2="353.0" stroke="#e6e5e0" stroke-width="1"/>
+<rect x="645.5" y="337.0" width="12.9" height="32" rx="4" fill="#d9d8d2" opacity="0.55"/>
+<text x="28" y="351.0" font-size="15" font-weight="600" fill="#1d1d1b">HLE</text><text x="28" y="369.0" font-size="12" fill="#6b6a64">2500 questions · 1 q = 0.04 pts</text>
+<line x1="317.2" x2="489.9" y1="353.0" y2="353.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="401.2" cy="353.0" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="489.3" x2="670.9" y1="359.0" y2="359.0" stroke="#1baf7a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="578.0" cy="359.0" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="567.8" x2="752.8" y1="347.0" y2="347.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="658.4" cy="347.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="210.0" y="383.0" font-size="10.5" fill="#8a8983" text-anchor="start">18</text>
+<text x="860.0" y="383.0" font-size="10.5" fill="#8a8983" text-anchor="end">30</text>
+<line x1="210" x2="860" y1="411.0" y2="411.0" stroke="#e6e5e0" stroke-width="1"/>
+<rect x="625.8" y="395.0" width="4.4" height="32" rx="4" fill="#d9d8d2" opacity="0.55"/>
+<text x="28" y="409.0" font-size="15" font-weight="600" fill="#1d1d1b">MMLU-Pro</text><text x="28" y="427.0" font-size="12" fill="#6b6a64">12032 questions · 1 q = 0.0083 pts</text>
+<line x1="386.3" x2="501.8" y1="417.0" y2="417.0" stroke="#1baf7a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="445.0" cy="417.0" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="520.8" x2="631.8" y1="411.0" y2="411.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="577.3" cy="411.0" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="574.7" x2="683.7" y1="405.0" y2="405.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="630.2" cy="405.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="210.0" y="441.0" font-size="10.5" fill="#8a8983" text-anchor="start">81</text>
+<text x="860.0" y="441.0" font-size="10.5" fill="#8a8983" text-anchor="end">89</text>
+<rect x="28" y="455" width="22" height="14" rx="3" fill="#d9d8d2" opacity="0.8"/><text x="58" y="466" font-size="12.5" fill="#3d3d3a">Shaded: within 6 questions of the leader. No per-question result could make that lead significant (exact paired test, α = 0.05).</text>
+<text x="58" y="486" font-size="12.5" fill="#6b6a64">Lines: 95% interval of each score. github.com/coalfire-create/isitnoise</text>
+</svg>
