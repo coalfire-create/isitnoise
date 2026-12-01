@@ -8,7 +8,7 @@ Model launches put a bold number on every row of a benchmark table. Many of thos
 two on a small test set. `isitnoise` reads the scores alone (no per-question data needed) and tells you which
 leads could be luck.
 
-**Try it in the browser:** [coalfire-create.github.io/isitnoise](https://coalfire-create.github.io/isitnoise/). Paste a launch table, get it back marked up.
+**Try it in the browser:** [coalfire-create.github.io/isitnoise](https://coalfire-create.github.io/isitnoise/) or on [Hugging Face Spaces](https://huggingface.co/spaces/kanaknk/isitnoise). Paste a launch table, get it back marked up.
 
 ![isitnoise demo](docs/demo.gif)
 
